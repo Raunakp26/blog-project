@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create New Blog Post</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f5f5f5;
+            width:80%;
+            margin:auto;
+        }
+
+        h1{
+            text-align:center;
+            margin-top:40px;
+        }
+
+        .container{
+            background:white;
+            border:1px solid #ddd;
+            border-radius:8px;
+            padding:30px;
+            margin-top:30px;
+        }
+
+        label{
+            font-size:22px;
+            display:block;
+            margin-top:20px;
+            margin-bottom:8px;
+        }
+
+        input,textarea{
+            width:100%;
+            padding:14px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:16px;
+        }
+
+        textarea{
+            height:220px;
+            resize:none;
+        }
+
+        .btn-box{
+            display:flex;
+            justify-content:space-between;
+            margin-top:25px;
+        }
+
+        .btn{
+            padding:12px 22px;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            color:white;
+            cursor:pointer;
+            text-decoration:none;
+        }
+
+        .cancel{
+            background:#6c757d;
+        }
+
+        .publish{
+            background:green;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Create New Blog Post</h1>
+
+<div class="container">
+
+<form th:action="@{/save}" th:object="${post}" method="post">
+
+    <label>Title</label>
+    <input type="text" th:field="*{title}" placeholder="Enter post title">
+
+    <label>Author</label>
+    <input type="text" th:field="*{author}" placeholder="Enter author name">
+
+    <label>Content</label>
+    <textarea th:field="*{content}" placeholder="Write your post content here..."></textarea>
+
+    <div class="btn-box">
+
+        <a href="/" class="btn cancel">Cancel</a>
+
+        <button type="submit" class="btn publish">
+            Publish Post
+        </button>
+
+    </div>
+
+</form>
+
+</div>
+
+</body>
+</html>

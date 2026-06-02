@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Blog Post</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f5f5f5;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            margin-top:40px;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        form{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 5px lightgray;
+        }
+
+        input, textarea{
+            width:100%;
+            padding:12px;
+            margin-top:8px;
+            margin-bottom:20px;
+            border:1px solid #ccc;
+            border-radius:6px;
+        }
+
+        .btn-group{
+            display:flex;
+            justify-content:space-between;
+        }
+
+        .back-btn{
+            background:gray;
+            color:white;
+            padding:12px 25px;
+            text-decoration:none;
+            border-radius:6px;
+        }
+
+        .update-btn{
+            background:blue;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:6px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Edit Blog Post</h1>
+
+   <form th:action="@{/update}" th:object="${post}" method="post">
+    <input type="hidden" th:field="*{id}" />
+        <label>Title</label>
+        <input type="text" th:field="*{title}" />
+
+        <label>Author</label>
+        <input type="text" th:field="*{author}" />
+
+        <label>Content</label>
+        <textarea rows="10" th:field="*{content}"></textarea>
+
+        <div class="btn-group">
+            <a href="/" class="back-btn">Back</a>
+
+            <button type="submit" class="update-btn">
+                Update Post
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

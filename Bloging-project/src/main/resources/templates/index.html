@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Blog Posts</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            width:80%;
+            margin:auto;
+            background:#f8f9fa;
+        }
+
+        h1{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:flex-end;
+            margin:20px 0;
+        }
+
+        .btn{
+            padding:10px 18px;
+            border:none;
+            color:white;
+            text-decoration:none;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .green{
+            background:green;
+        }
+
+        .blue{
+            background:#0d6efd;
+        }
+
+        .red{
+            background:#dc3545;
+        }
+
+        .card{
+            border:1px solid #ddd;
+            padding:20px;
+            border-radius:8px;
+            background:white;
+            margin-bottom:20px;
+        }
+
+        input{
+            padding:10px;
+            width:250px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #ddd;
+            padding:12px;
+            text-align:left;
+        }
+
+        th{
+            background:#212529;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>All Blog Posts</h1>
+
+<div class="top-bar">
+    <a href="/new" class="btn green">+ New Post</a>
+</div>
+
+<div class="card">
+
+  <h3>Update or Delete a Post by ID</h3>
+
+<form action="/edit" method="get" style="display:inline;">
+    <input type="number" name="id" placeholder="Enter Post ID">
+    <button class="btn blue">Edit Post</button>
+</form>
+
+<form action="/delete" method="get" style="display:inline;">
+    <input type="number" name="id" placeholder="Enter Post ID">
+    <button class="btn red">Delete Post</button>
+</form>
+
+</div>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Content</th>
+    </tr>
+
+    <tr th:each="post : ${listPosts}">
+        <td th:text="${post.title}"></td>
+        <td th:text="${post.author}"></td>
+        <td th:text="${post.content}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>
